@@ -6,6 +6,8 @@
 
 ## 用 Codex 安装（推荐）
 
+当前正式主线：**v0.4.0**。 [安装、工具与回退指南](skills/satellite-project-overview/references/quick-start.md) · [版本记录](CHANGELOG.md)。
+
 在需要安装的电脑上打开 Codex，发送：
 
 > 请从 https://github.com/capskov/satellite-project-overview 安装 `skills/satellite-project-overview` 技能。
@@ -19,7 +21,7 @@ Codex 可以调用内置 skill-installer 完成安装。安装后开始新一轮
 - Windows：`%USERPROFILE%\.codex\skills\satellite-project-overview`
 - macOS / Linux：`~/.codex/skills/satellite-project-overview`
 
-若设置了 `CODEX_HOME`，应放到 `$CODEX_HOME/skills/satellite-project-overview`。安装后确认文件夹内直接有 `SKILL.md`、`assets`、`references` 和 `scripts`；不要多套一层文件夹。原位置已有同名技能时先备份，按需选择更新，不要覆盖自己修改的内容。
+若设置了 `CODEX_HOME`，应放到 `$CODEX_HOME/skills/satellite-project-overview`。安装后确认文件夹内直接有 `SKILL.md`、`assets`、`references`、`scripts`、`examples` 和 `tests`；不要多套一层文件夹。原位置已有同名技能时先备份，按需选择更新，不要覆盖自己修改的内容。
 
 技能本身是指引和工具，不会自动安装CAD或开启服务。用自然语言发任务，例如：
 
@@ -59,7 +61,7 @@ CAD读写使用当前环境支持的工具。仓库推荐可选配合 [CAD Agent
 仅调用辅助工具时需要 Python 3.10+ 与 `shapely>=2,<3`；原有 A/B 出图不增加强制依赖。
 
 ```sh
-python -m pip install "shapely>=2,<3"
+python -m pip install -r skills/satellite-project-overview/requirements-layout.txt
 python skills/satellite-project-overview/scripts/assist_layout.py skills/satellite-project-overview/examples/dense-quarter/scene.json result.json
 python -m unittest discover -s skills/satellite-project-overview/tests -v
 ```

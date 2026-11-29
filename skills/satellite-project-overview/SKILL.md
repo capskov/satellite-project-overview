@@ -41,6 +41,8 @@ metadata:
 
 ## 可复用工具
 
+首次安装、按需依赖及版本回退见 [快速使用指南](references/quick-start.md)。不要为简单图强制安装辅助布局依赖。
+
 `scripts/render_overview.py` 根据显式JSON图元输出PNG和SVG：背景、WCS/原图像素/画布像素定位、白边连续线路、半透明河道与园区、按文字收紧的说明框。它只执行已由Agent选择的坐标和排列，不识别河岸、不判断方案。
 
 输入与运行方式见 [绘图配置](references/render-config.md)。先用工具加载器定位Python和Pillow；需要PDF、PPT时使用对应当前技能和运行环境，不硬编码这台机器的缓存版本。不携带或安装用户字体文件。

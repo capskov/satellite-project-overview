@@ -1,0 +1,2 @@
+# Optional: only for assist_layout.py and its regression tests.
+shapely>=2,<3
