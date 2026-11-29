@@ -33,10 +33,17 @@ CAD读写使用当前环境支持的工具。仓库推荐可选配合 [CAD Agent
 
 参考设计和细节见 [SKILL.md](skills/satellite-project-overview/SKILL.md)、[样式与排版](skills/satellite-project-overview/references/visual-style.md)。
 
-## 风格库（0.2.1）
+## 风格库（0.3.0）
 
-原默认 A 保留不变。新增 B **现代轨道交通风格 v1.1.0**（用户确认的较大圆角、粗白边版本），可直接说“按卫星总图 Skill 的 B 风格，细长三角直指节点，底部双色分期尺”。
+原默认 A 保留原视觉样式。B **现代轨道交通风格 v1.1.0**（用户确认的较大圆角、粗白边版本），可直接说“按卫星总图 Skill 的 B 风格，细长三角直指节点，底部双色分期尺”。
 
 ![B 现代轨道交通风格合成示例](skills/satellite-project-overview/assets/styles/rail-transit/example-preview.svg)
 
 [风格选择与样张](skills/satellite-project-overview/references/styles.md) · [B 风格详细工作流](skills/satellite-project-overview/references/styles/rail-transit.md)。B 使用 Node.js 18+ 的独立 SVG 标注工具，已有 A 的 Python 工具不变。样张全部为合成数据。
+
+
+新增 C **地理编辑式工程总图**。三种风格共享 [公共排版系统](skills/satellite-project-overview/references/layout-system.md)；A/B 旧样张保持，新增四边显式连接、钝角及符号净空规则，B 新图例按实际项目配置。指北针建议有依据时加入，比例尺按用途和最终纸面换算。
+
+![固定 A/B/C 风格卡（无卫星底图）](skills/satellite-project-overview/assets/style-gallery.svg)
+
+未指定风格时展示已保存的 SVG 样张并推荐，默认 A；明确选择或要求直接做时不重复询问。不需要现场重画风格卡。C 暂无专用通用 CLI。
