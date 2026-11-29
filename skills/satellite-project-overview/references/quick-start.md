@@ -5,6 +5,15 @@
 
 Windows Codex 默认位置：`%USERPROFILE%\.codex\skills\satellite-project-overview`。macOS/Linux 默认：`~/.codex/skills/satellite-project-overview`。设置 CODEX_HOME 时使用其 skills 子目录。
 
+## 通用 Skills CLI（另选安装方法）
+
+```sh
+npx skills add capskov/satellite-project-overview --list
+npx skills add capskov/satellite-project-overview --skill satellite-project-overview
+```
+
+该方法依据公开 CLI 用法提供，尚未逐一实测所有客户端。安装后核验 `SKILL.md` 版本和目录完整性。当前 v0.4.1 为文档及发现性更新，核心计算与 v0.4.0 相同。
+
 ## 工具按需使用
 | 任务 | 入口 | 环境 |
 |---|---|---|

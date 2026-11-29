@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Engineering Maps",
+      "description": "Agent-first CAD and satellite imagery illustration for civil and infrastructure project reports.",
+      "skills": [
+        "satellite-project-overview"
+      ]
+    }
+  ]
+}

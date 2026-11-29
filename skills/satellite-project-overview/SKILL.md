@@ -1,8 +1,9 @@
 ---
 name: satellite-project-overview
-description: 把CAD/GIS线路及卫星影像整理成适合PPT、A4附件和汇报的总图、方案图或线路插图；用白边粗线、按项目需要组织重点节点、半透明区域及紧凑说明框化繁为简。用于工程方案表达，不替代设计图、测量岸线或自动确定工程量。
+description: >-
+  Agent-first engineering map illustration: create static, presentation-ready project overview maps and annotated satellite/orthophoto figures from existing CAD/DWG/DXF or GIS designs. Use for infrastructure, municipal utilities, water/drainage pipelines, roads, bridges, rail or site plans; large display maps, PPT figures, design reports and A4 attachments; dense callouts, straight obtuse leader lines, label collision avoidance and editable SVG/PNG. 用于CAD/GIS设计图与卫星/正射底图制作工程总图、区位图、管线迁改及道路方案汇报插图、项目挂图、PPT和说明书附图；固定工程锚点、风格选择、标签错层、连锁腾挪、直引线与静态出图。不是交互地图编辑器或通用GIS分析工具。
 metadata:
-  version: 0.4.0
+  version: "0.4.1"
 ---
 
 # 卫星总图与方案插图
@@ -11,7 +12,11 @@ metadata:
 
 先看 [匿名合成示例](assets/example-overview.png)，再读 [样式与排版](references/visual-style.md) 与 [公共排版系统](references/layout-system.md)。示例为虚构数据，仅用于理解样式和工具，不是实际工程地图。
 
-## 风格选择（0.3.0）
+## 适用范围
+
+当用户需要将已有工程设计资料转化为静态工程卫星总图、项目总览、线路示意、工程区位图、大幅挂图、PPT/说明书插图，尤其涉及工程标签、引线与密集避让时使用。通用空间分析、交互地图开发、地图手工编辑或无工程依据的生成式地图不属于本技能主要任务。Agent 主导工程理解和审美决策，脚本可选辅助；不将绘图算法强制套用到所有项目。
+
+## 风格选择
 
 先按 [风格库](references/styles.md) 选择。A 为原默认工程白卡；B 为现代轨道交通（rail-transit v1.1.0，用户确认的圆角及粗白边），使用 V9 风格的一体式细长三角定位标签、分级圆点、正立竖排与双色分期示意尺。用户指定 B 时先读 [B 执行规则](references/styles/rail-transit.md)，使用专用脚本，不把旧白卡强行套用；新增 C 地理编辑式工程总图，指定 C 时读 [C 规则](references/styles/cartographic-editorial.md)。未指定时先展示 [固定 SVG 风格卡](assets/style-gallery.svg)，推荐适合方案；用户不选择、已有风格或要求直接执行时不阻塞，默认 A。已选定不反复问。所有风格共享真实坐标、配准及 [公共排版系统](references/layout-system.md)。工程精确叠加任务不得概化真实线位。 
 
