@@ -1,0 +1,40 @@
+{
+  "version": "0.3.0",
+  "status": "guidance-not-automatic-solver",
+  "reference_width": 1600,
+  "allow_stagger": true,
+  "allow_side_switch": true,
+  "leader_length_min_px": null,
+  "strict_angle_gt_deg": 90,
+  "preferred_angle_deg": [
+    105,
+    165
+  ],
+  "edge_fraction_candidates": [
+    0.15,
+    0.22,
+    0.35,
+    0.65,
+    0.78,
+    0.85
+  ],
+  "gap_px": {
+    "preferred": 12,
+    "compact_start": 8
+  },
+  "geometry_clearance_px_start": [
+    5,
+    8
+  ],
+  "candidate_directions": 8,
+  "soft_cost_weights": {
+    "leader_length": 0.3,
+    "obtuse_angle_quality": 0.15,
+    "local_spacing_rhythm": 0.15,
+    "background_complexity": 0.13,
+    "group_direction_variance": 0.08,
+    "group_side_inconsistency": 0.07,
+    "alignment_error": 0.05,
+    "layout_load_imbalance": 0.07
+  }
+}
