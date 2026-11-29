@@ -137,6 +137,22 @@ def main():
             a=xy(label['point'],label.get('space','world'))
             ex=max(x+pad,min(a[0],x+width-pad))
             edge=(ex,y if a[1]<y else y+height)
+            if 'leader' in label:
+                spec=label['leader']; side=spec['edge']; t=float(spec['fraction'])
+                if not 0 < t < 1 or side not in ('top','right','bottom','left'):
+                    raise ValueError('Invalid leader edge or fraction')
+                horizontal=side in ('top','bottom'); length=width if horizontal else height
+                if min(t,1-t)*length <= 3:
+                    raise ValueError('Leader touches corner')
+                edge={'top':(x+t*width,y),'bottom':(x+t*width,y+height),'left':(x,y+t*height),'right':(x+width,y+t*height)}[side]
+                dx,dy=a[0]-edge[0],a[1]-edge[1]
+                outward={'top':-dy,'bottom':dy,'left':-dx,'right':dx}[side]
+                tangent=dx if horizontal else dy
+                if outward <= 0 or tangent*(0.5-t) >= 0:
+                    raise ValueError('Leader must exit outward with obtuse side connection')
+                marker=label.get('marker_radius_px',round(39*k))
+                if outward <= marker+3:
+                    raise ValueError('Insufficient marker/box clearance')
             if x<=a[0]<=x+width and y<=a[1]<=y+height:
                 raise ValueError('Label covers its own target: '+rows[0])
             line([a,edge],'#ffffff',6);line([a,edge],color,2)

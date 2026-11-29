@@ -134,7 +134,39 @@
   },
   "legend": {
     "x": 34,
-    "y": 772
+    "y": 772,
+    "items": [
+      {
+        "label": "道路红线",
+        "color": "road",
+        "kind": "dash"
+      },
+      {
+        "label": "一期管线",
+        "color": "pipe1",
+        "kind": "line"
+      },
+      {
+        "label": "二期管线",
+        "color": "pipe2",
+        "kind": "line"
+      },
+      {
+        "label": "河道范围",
+        "color": "water",
+        "kind": "area"
+      },
+      {
+        "label": "地铁范围",
+        "color": "metro",
+        "kind": "area"
+      },
+      {
+        "label": "关键桩号点",
+        "color": "gold",
+        "kind": "point"
+      }
+    ]
   },
   "synthetic": true
 }
