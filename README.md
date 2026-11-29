@@ -33,7 +33,7 @@ CAD读写使用当前环境支持的工具。仓库推荐可选配合 [CAD Agent
 
 参考设计和细节见 [SKILL.md](skills/satellite-project-overview/SKILL.md)、[样式与排版](skills/satellite-project-overview/references/visual-style.md)。
 
-## 风格库（0.3.0）
+## 风格库（A/B/C，0.4.0 保持原外观）
 
 原默认 A 保留原视觉样式。B **现代轨道交通风格 v1.1.0**（用户确认的较大圆角、粗白边版本），可直接说“按卫星总图 Skill 的 B 风格，细长三角直指节点，底部双色分期尺”。
 
@@ -47,3 +47,19 @@ CAD读写使用当前环境支持的工具。仓库推荐可选配合 [CAD Agent
 ![固定 A/B/C 风格卡（无卫星底图）](skills/satellite-project-overview/assets/style-gallery.svg)
 
 未指定风格时展示已保存的 SVG 样张并推荐，默认 A；明确选择或要求直接做时不重复询问。不需要现场重画风格卡。C 暂无专用通用 CLI。
+
+## v0.4.0：Agent 辅助密集标注排版
+
+可选辅助程序，不替代 Agent 的工程理解与审美判断。新增四边联合接点搜索、多标签连锁腾挪、Agent 指定局部联合重排、锁定与失败报告。极端密集允许个别较长直引线，仍须无折点、钝角、无碰撞、锚点固定、必要标签完整。原 A/B 渲染器、风格卡及默认 A 不变。
+
+![审核通过的合成压力测试](skills/satellite-project-overview/examples/dense-quarter/approved.svg)
+
+[使用说明](skills/satellite-project-overview/references/agent-assisted-layout.md) · [测试记录](skills/satellite-project-overview/references/release-verification-0.4.0.md)
+
+仅调用辅助工具时需要 Python 3.10+ 与 `shapely>=2,<3`；原有 A/B 出图不增加强制依赖。
+
+```sh
+python -m pip install "shapely>=2,<3"
+python skills/satellite-project-overview/scripts/assist_layout.py skills/satellite-project-overview/examples/dense-quarter/scene.json result.json
+python -m unittest discover -s skills/satellite-project-overview/tests -v
+```
